@@ -154,6 +154,7 @@ form{display:grid;gap:16px;margin-top:22px}
 label{display:grid;gap:6px;font-weight:500}label small{font-weight:400;font-size:14px;color:var(--soft)}
 input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
 [aria-invalid=true]{border-color:var(--err)}#err{color:var(--err);font-weight:500}
+#wait{font-weight:500;text-align:center}#wait i{display:block;height:6px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--tint) 30%,var(--act) 50%,var(--tint) 70%) 0/200% 100%;animation:git 1.4s linear infinite}@keyframes git{from{background-position:200% 0}to{background-position:0 0}}
 .cb{position:relative}#kh{font-size:14px;margin-top:6px}
 #ulist{position:absolute;z-index:3;left:0;right:0;top:80px;background:var(--bg);box-shadow:0 10px 24px rgb(0 0 0/.22);list-style:none;margin:6px 0 0;padding:0;max-height:270px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:8px}
 #ulist li{padding:11px 12px;min-height:46px;cursor:pointer}#ulist li+li{border-top:1px solid var(--line)}
@@ -168,6 +169,7 @@ input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(-
 <p class="soft" id="kh">Kurumunuz listede yoksa adını yazmanız yeterli.</p></div>
 <p id="err" class="full" role="alert" hidden></p>
 <button class="go full" id="send">Yanıtımı gönder</button>
+<p id="wait" class="full" role="status" hidden>Birkaç saniye sürer, lütfen sayfayı kapatmayın.<i></i></p>
 <button type="button" class="txt full" id="back">Cevaplara dön</button>
 <button type="button" class="txt full" data-onam>Onam metnini tekrar oku</button>
 </form>
@@ -231,6 +233,8 @@ function show(v){
  const anket=v==='sec'||v==='soru'||v==='tamam';
  $('v-onam').hidden=v!=='onam';$('v-anket').hidden=!anket;$('v-son').hidden=v!=='son';$('v-bitti').hidden=v!=='bitti';
  if(anket){tabs();({sec:pick,soru:ask,tamam:done})[v]()}
+ // Betiği önceden uyandırır, gönderim kısalır. Bu istekte hiçbir bilgi gitmez.
+ if(v==='son'&&ENDPOINT)fetch(ENDPOINT,{mode:'no-cors'}).catch(()=>{});
  if(v==='son')$('sum').textContent='Gönderilecek gruplar: '+G.filter((_,g)=>full(g)).map(x=>x.ad).join(', ')+'.';
  scrollTo(0,0);
  const h=document.querySelector(anket?'#stage h1':'#v-'+v+' h1');if(h)h.focus({preventScroll:true});
@@ -351,10 +355,10 @@ $('f').onsubmit=async e=>{
  if(bad.length){bad.forEach(i=>$(i).setAttribute('aria-invalid','true'));fail(bad.length>1?'Adınızı ve kurumunuzu yazın.':bad[0]==='ad'?'Adınızı ve soyadınızı yazın.':'Kurumunuzu seçin ya da yazın.');return $(bad[0]).focus()}
  const p=payload();
  if(ENDPOINT){
-  $('send').disabled=true;$('send').textContent='Gönderiliyor…';
+  $('send').disabled=true;$('send').textContent='Gönderiliyor…';$('wait').hidden=false;
   try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(p)});const j=await r.json();if(!j.ok)throw 0}
   catch(_){fail('Yanıt gönderilemedi. Cevaplarınız bu cihazda duruyor; bağlantınızı kontrol edip yeniden deneyin.');return}
-  finally{$('send').disabled=false;$('send').textContent='Yanıtımı gönder'}
+  finally{$('send').disabled=false;$('send').textContent='Yanıtımı gönder';$('wait').hidden=true}
   $('tt').textContent='Yanıtınız ulaştı';$('tp').textContent='Zaman ayırdığınız için teşekkür ederiz. Sayfayı kapatabilirsiniz.';
  }else{
   $('tt').textContent='Önizleme tamamlandı';$('tp').textContent=`Hiçbir veri gönderilmedi. Bağlantı kurulunca bu yanıt şu adla gelecek: ${p.dosya}`;$('again').hidden=false;$('tp').style.overflowWrap='anywhere';
