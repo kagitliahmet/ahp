@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2{line-height:1.15;margin:0;font-weight:800;text-wrap:balance}h1:focus{outline:0}
+h1,h2{line-height:1.15;margin:0;font-weight:800;text-wrap:balance}h1:focus,h1:focus-visible{outline:0;box-shadow:none}
 p{margin:0}button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--straw);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
@@ -21,6 +21,8 @@ button{cursor:pointer;touch-action:manipulation}
 .go{min-height:52px;padding:12px 22px;border:0;border-radius:8px;background:var(--act);color:var(--onact);font-weight:700;width:100%}
 .txt{min-height:44px;padding:8px 4px;border:0;background:none;color:var(--act);font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .soft{color:var(--soft)}
+a{color:var(--act);text-underline-offset:3px}.ilet{font-size:15px;text-align:center;margin-top:12px;overflow-wrap:anywhere}.ilet a{display:inline-block;padding:6px 0;font-weight:500}
+#v-bitti .ilet{text-align:left;margin-top:24px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -77,7 +79,7 @@ button{cursor:pointer;touch-action:manipulation}
 <h3>Onay Beyanı</h3>
 <blockquote>“Yukarıda yer alan ve araştırmadan önce katılımcıya verilmesi gereken bilgileri okudum ve katılmam istenen çalışmanın kapsamını ve amacını, yürütülme biçimini ve gönüllü olarak üzerime düşen sorumlulukları tamamen anladım. Çalışma hakkında yazılı açıklama aşağıda adı belirtilen araştırmacı tarafından yapıldı; sorularımı e-posta yoluyla araştırmacıya iletme imkânım olduğunu biliyorum. Bana, çalışmanın muhtemel riskleri ve faydaları yazılı olarak sunuldu. Bu çalışmayı istediğim zaman ve herhangi bir neden belirtmek zorunda kalmadan bırakabileceğimi ve bıraktığım takdirde herhangi bir olumsuzluk ile karşılaşmayacağımı anladım. Bu koşullarda söz konusu araştırmaya kendi isteğimle, hiçbir baskı ve zorlama olmaksızın katılmayı kabul ediyorum.”</blockquote>
 <div class="who">
-<p><b>Araştırmacı</b><br>Ahmet Kağıtlı<br>KTÜ, Sosyal Bilimler Enstitüsü, Yönetim Bilişim Sistemleri ABD<br>ahmetkagitli@icloud.com</p>
+<p><b>Araştırmacı</b><br>Ahmet Kağıtlı<br>KTÜ, Sosyal Bilimler Enstitüsü, Yönetim Bilişim Sistemleri ABD<br><a href="mailto:ahmetkagitli@icloud.com?subject=AHP%20anketi">ahmetkagitli@icloud.com</a></p>
 <p><b>Danışman</b><br>Murat Kılınç<br>KTÜ, Sosyal Bilimler Enstitüsü, Yönetim Bilişim Sistemleri ABD<br>muratkilinc@ktu.edu.tr</p>
 </div>
 <p class="soft" style="font-size:14px;margin-top:20px">Bu form web üzerinden onaylanır. Katılımcı, anket boyunca bu metni anket sayfasından yeniden açabilir. Web sürümü, Aralık 2026.</p>
@@ -143,7 +145,7 @@ summary{min-height:44px;padding:10px 0;color:var(--act);font-weight:500;cursor:p
 </style>
 <nav aria-label="Ürün grupları"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="stage"></main>
-<p class="wrap again"><button class="txt" data-onam>Onam metnini tekrar oku</button></p>
+<div class="wrap again"><button class="txt" data-onam>Onam metnini tekrar oku</button><p class="ilet">Sorunuz mu var? Araştırmacıya yazın: <a href="mailto:ahmetkagitli@icloud.com?subject=AHP%20anketi">ahmetkagitli@icloud.com</a></p></div>
 </div>
 
 <!-- 3. Gönderim -->
@@ -171,11 +173,13 @@ input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(-
 <button type="button" class="txt full" id="back">Cevaplara dön</button>
 <button type="button" class="txt full" data-onam>Onam metnini tekrar oku</button>
 </form>
+<p class="ilet">Sorunuz mu var? Araştırmacıya yazın: <a href="mailto:ahmetkagitli@icloud.com?subject=AHP%20anketi">ahmetkagitli@icloud.com</a></p>
 </section>
 
 <!-- 4. Teşekkür -->
 <section id="v-bitti" class="wrap" hidden style="padding-top:48px;padding-bottom:48px">
 <h1 tabindex="-1" id="tt" style="font-size:34px"></h1><p class="lead" id="tp"></p><button class="txt" id="again" hidden>Önizlemeyi baştan başlat</button>
+<p class="ilet">Sorunuz mu var? Araştırmacıya yazın: <a href="mailto:ahmetkagitli@icloud.com?subject=AHP%20anketi">ahmetkagitli@icloud.com</a></p>
 </section>
 
 <!-- Onam metnini tekrar oku -->
