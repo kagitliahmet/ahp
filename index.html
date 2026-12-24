@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Uzman görüş formu</title>
+<meta name="claude:search" content="Tarım uzmanları için Türkçe AHP anketi. Onam metni okunup kabul edilir, üç ürün grubundan biri seçilir, on ikili karşılaştırma tek tek yanıtlanır ve form gönderilir. Telefonda da çalışır; diğer adları: ikili karşılaştırma anketi, uzman anketi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14201a);--ink:light-dark(#17231c,#eef4ec);--soft:light-dark(#53625a,#a9b8ad);--line:light-dark(#cdd7cf,#3a4b41);--field:light-dark(#1d5b3a,#1d5b3a);--act:light-dark(#1d5b3a,#8fd6a5);--onact:light-dark(#fff,#0f2417);--tint:light-dark(#e6f1e6,#21362a);--straw:#f2c230;--err:light-dark(#a3271b,#ffab9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0;font-weight:800;text-wrap:balance}h1:focus{outline:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.wrap{width:100%;max-width:720px;margin:auto;padding:0 16px}
+.go{min-height:52px;padding:12px 22px;border:0;border-radius:8px;background:var(--act);color:var(--onact);font-weight:700;width:100%}
+.txt{min-height:44px;padding:8px 4px;border:0;background:none;color:var(--act);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.soft{color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. Onam -->
+<section id="v-onam">
+<style>
+.top{background:var(--field);color:#fff;padding:30px 0 0;overflow:hidden}
+.top h1{font-size:clamp(30px,7vw,44px);max-width:15ch}
+.top p{margin:12px 0 22px;max-width:52ch}
+.rows{display:block;width:100%;height:74px}
+.brief{display:grid;gap:10px;padding:24px 0;margin:0;list-style:none;border-bottom:1px solid var(--line)}
+.brief b{display:block}
+.consent{padding:26px 0 24px;max-width:66ch}
+.consent h2{font-size:22px;margin-bottom:14px}
+.consent h3{font-size:18px;margin:26px 0 8px;line-height:1.3}
+.consent p{margin:0 0 14px}
+.consent blockquote{margin:0 0 20px;padding:16px;background:var(--tint);border-radius:8px}
+.who{display:grid;gap:18px;overflow-wrap:anywhere}
+@media(min-width:600px){.who{grid-template-columns:1fr 1fr}.brief{grid-template-columns:repeat(3,1fr);gap:22px}}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 14px}
+.bar .go.wait{background:var(--tint);color:var(--ink)}
+.bar p{font-size:14px;text-align:center;margin-top:8px}
+</style>
+<header class="top"><div class="wrap">
+<h1 tabindex="-1">Uzman görüş formu</h1>
+<p>Tarım Alanları İçin Uzaktan Algılama ve CBS Destekli Ürün Öneri Karar Destek Sistemi: Konya Örneği</p></div>
+<svg class="rows" viewBox="0 0 720 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26L230 8 300 74H0z" fill="#f2c230"/><path d="M230 8L500 22 470 74H300z" fill="#8a63bd"/><path d="M500 22L720 4V74H470z" fill="#6fb35a"/><g stroke="#17231c" stroke-opacity=".28" stroke-width="2" fill="none"><path d="M0 40L246 23M0 54L262 40M0 68L280 57M247 24L493 36M264 40L485 49M283 57L477 62M493 37L720 22M485 51L720 40M477 64L720 58"/></g></svg>
+</header>
+<div class="wrap">
+<ul class="brief">
+<li><b>10 kısa soru, yaklaşık 3-5 dakika</b>Her ürün grubunda 10 karşılaştırma var. Tek grup doldurmanız yeterli.</li>
+<li><b>Gönüllü katılım</b>İstediğiniz anda, gerekçe göstermeden bırakabilirsiniz.</li>
+<li><b>Adınız yayımlanmaz</b>Ad ve kurum bilgileri tezde ve yayınlarda yer almaz.</li>
+</ul>
+<article class="consent">
+<h2>Bilgilendirilmiş Gönüllü Onam Formu</h2>
+<p>Sizi Karadeniz Teknik Üniversitesi Yönetim Bilişim Sistemleri Anabilim Dalı’nda lisansüstü öğrenimi gören Ahmet Kağıtlı tarafından yürütülen ve KTÜ Sosyal ve Beşeri Bilimler Etik Kurulu’nun 05.11.2026 tarih ve E-82554930-050.01.04-145775 sayılı onayı ile izin verilen “Tarım Alanları İçin Uzaktan Algılama ve CBS Destekli Ürün Öneri Karar Destek Sistemi: Konya Örneği” başlıklı araştırmaya davet ediyoruz.</p>
+<p>Bu araştırmaya katılıp katılmama kararını vermeden önce, araştırmanın neden ve nasıl yapılacağını bilmeniz gerekmektedir. Bu nedenle bu formun okunup anlaşılması büyük önem taşımaktadır. Eğer anlaşılmayan ve sizin için açık olmayan şeyler varsa, ya da daha fazla bilgi edinmek isterseniz lütfen araştırmacılara sorunuz. Daha sonra herhangi bir ek sorunuz olursa aşağıdaki iletişim bilgilerinden araştırmacılara ulaşabilirsiniz.</p>
+<h3>Araştırmayı Tanımlayıcı Bilgiler</h3>
+<p><b>Araştırmanın Türü:</b> Yüksek Lisans Tezi</p>
+<p><b>Katılımcı Profili:</b> Bu çalışma, Türkiye’deki üniversite ve kamu kurumlarında tarım alanında çalışan, 18 yaşını doldurmuş uzmanların katılımlarına yöneliktir.</p>
+<p><b>Araştırmanın Amaç ve İçeriği:</b> Bu araştırmanın amacı, geliştirilen ürün uygunluk karar destek sisteminin Konya ilinde uygulanmasında kullanılacak kriter ağırlıklarını ürün gruplarına göre uzman görüşüyle belirlemektir. Katılımcılardan, uzmanlık alanlarına giren ürün grupları için 5 kriter grubunu (arazi/topografya, toprak özellikleri, termal ve buharlaşma dinamikleri, yüzey ve zemin stresi, hidrolojik girdi) ikişerli olarak karşılaştırmaları istenecektir. Araştırma sonuçlarının, bölgede ürün planlaması yapan karar vericilere ve bilimsel literatüre katkı sağlaması beklenmektedir.</p>
+<p><b>Araştırmanın Yapılacağı Yer/ler:</b> Çevrim içi (e-posta ile gönderilen anket formu)</p>
+<p><b>Anketin Öngörülen Süresi:</b> Her ürün grubu için yaklaşık 3-5 dakika.</p>
+<p><b>Araştırmanın Finansmanı:</b> Bu araştırma herhangi bir kurum veya kuruluş tarafından finanse edilmemektedir.</p>
+<h3>Katılım Gönüllülüğü ve Esasları</h3>
+<p>Bu çalışmaya katılmak tamamen gönüllülük esasına dayanmaktadır. Araştırma süresince herhangi bir soruya cevap vermeyi reddedebilir, istediğiniz zaman anketi sonlandırabilir veya hiçbir gerekçe göstermeden araştırmadan çekilebilirsiniz. Araştırmadan çekilmeniz durumunda herhangi bir hak kaybı veya olumsuz sonuçla karşılaşmanız söz konusu değildir. Bu formu e-imza ile imzalayarak ya da e-imzanız yoksa anket formunu doldurup araştırmacıya e-posta ile göndererek, araştırmaya gönüllü olarak katıldığınızı onaylamış olacaksınız. Size yöneltilen soruları yanıtlarken herhangi bir baskı veya telkin altında olmayınız. Bu araştırma kapsamında anketlerden elde edilen kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında yalnızca bilimsel amaçla işlenecek olup, üçüncü kişilerle paylaşılmayacaktır.</p>
+<p>Araştırma kapsamında katılımcılardan ürün gruplarına göre kriterlerin göreli önemi hakkında bilgi alınacak ve elde edilen veriler yalnızca bilimsel amaçlarla kullanılacaktır. Araştırma kapsamında katılımcıların adı-soyadı, unvanı, kurumu, e-posta adresi ve imzası alınacaktır. Bu bilgiler yalnızca katılımcılarla iletişim kurmak ve onam almak amacıyla kullanılacaktır. Araştırma sonuçları yüksek lisans tezi kapsamında kullanılabilecek, ayrıca bilimsel dergilerde veya bilimsel toplantılarda anonimleştirilmiş biçimde yayımlanabilecektir. Bireysel veriler araştırmacı tarafından ilgili prosedüre uygun olarak saklanacak ve üçüncü kişi veya kurumlarla paylaşılmayacaktır. Toplanan verilere yalnızca araştırmacı ve araştırmanın akademik danışmanı erişebilecektir. Veriler anonimleştirilmiş olarak saklanacaktır. Katılımcıların ad ve kurum bilgileri tezde ve yayınlarda yer almayacaktır.</p>
+<p>Araştırma günlük yaşamda karşılaşılabilecek düzeyin üzerinde herhangi bir fiziksel veya duygusal risk içermemektedir. Katılımcılar istemedikleri soruları yanıtlamama ve anketi sonlandırma hakkına sahiptir. Araştırmaya katılım karşılığında herhangi bir maddi ödeme yapılmayacaktır. Katılımcıların doğrudan bireysel bir yarar elde etmesi beklenmemektedir.</p>
+<p>Araştırmada ses veya video kaydı alınmayacaktır. Doldurulan anket formları dijital ortamda araştırmacının sabit ve harici diskinde şifreli dosyalarda beş yıl saklandıktan sonra araştırmacı tarafından geri döndürülemeyecek şekilde silinerek imha edilecektir. Bu bilgiler üçüncü kişilerle asla paylaşılmayacaktır.</p>
+<h3>Onay Beyanı</h3>
+<blockquote>“Yukarıda yer alan ve araştırmadan önce katılımcıya verilmesi gereken bilgileri okudum ve katılmam istenen çalışmanın kapsamını ve amacını, yürütülme biçimini ve gönüllü olarak üzerime düşen sorumlulukları tamamen anladım. Çalışma hakkında yazılı açıklama aşağıda adı belirtilen araştırmacı tarafından yapıldı; sorularımı e-posta yoluyla araştırmacıya iletme imkânım olduğunu biliyorum. Bana, çalışmanın muhtemel riskleri ve faydaları yazılı olarak sunuldu. Bu çalışmayı istediğim zaman ve herhangi bir neden belirtmek zorunda kalmadan bırakabileceğimi ve bıraktığım takdirde herhangi bir olumsuzluk ile karşılaşmayacağımı anladım. Bu koşullarda söz konusu araştırmaya kendi isteğimle, hiçbir baskı ve zorlama olmaksızın katılmayı kabul ediyorum.”</blockquote>
+<div class="who">
+<p><b>Araştırmacı</b><br>Ahmet Kağıtlı<br>KTÜ, Sosyal Bilimler Enstitüsü, Yönetim Bilişim Sistemleri ABD<br>ahmetkagitli@icloud.com</p>
+<p><b>Danışman</b><br>Murat Kılınç<br>KTÜ, Sosyal Bilimler Enstitüsü, Yönetim Bilişim Sistemleri ABD<br>muratkilinc@ktu.edu.tr</p>
+</div>
+<div id="end"></div>
+</article></div>
+<div class="bar"><div class="wrap"><button class="go wait" id="ok">Okumaya devam edin</button><p class="soft" id="okp">Onay düğmesi metnin sonunda açılır.</p></div></div>
+</section>
+
+<!-- 2. Anket -->
+<div id="v-anket" hidden>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--field);color:#fff}
+nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+nav button{background:none;border:0;border-bottom:5px solid transparent;color:#fff;padding:12px 4px 8px;min-height:62px;line-height:1.25;font-weight:500;font-size:15px}
+nav button span{display:block;font-size:13px;font-weight:400}
+nav button[aria-current=true]{border-color:var(--straw);font-weight:800}
+#stage{padding-top:22px;padding-bottom:16px}
+.again{border-top:1px solid var(--line);padding-top:8px;padding-bottom:24px;text-align:center}
+main h1{font-size:clamp(21px,5.2vw,30px)}
+.lead{margin-top:10px}
+.pick{display:grid;gap:12px;margin-top:22px}
+.pick button{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;text-align:left;padding:0 14px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.pick svg{display:block;width:92px;height:96px}
+.pick b{display:block;font-size:20px;line-height:1.2}
+.pick em{font-style:normal;color:var(--act);font-weight:700;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 76px 1fr;gap:8px;margin-top:22px}
+.pair button{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:14px 10px;min-height:168px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;line-height:1.25}
+.pair b{font-size:17px}.pair span{font-size:13px;color:var(--soft);line-height:1.35}
+.pair .eq{padding:10px 4px}.pair .eq b{font-size:15px}
+.pair .on,.deg .on{background:var(--act);border-color:var(--act);color:var(--onact)}
+.pair .on span,.deg .on span{color:inherit}
+.how{margin:22px 0 10px;font-weight:700;min-height:1.55em}
+.deg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.deg button{min-height:64px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 2px;line-height:1.15;font-weight:800;font-size:19px}
+.deg span{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-top:3px}
+.off .deg button{background:var(--tint);border-color:var(--tint);color:var(--soft);cursor:default}
+@media(min-width:680px){.deg{grid-template-columns:repeat(8,1fr)}.pair{grid-template-columns:1fr 120px 1fr;gap:12px}.pair b{font-size:20px}.pair span{font-size:14px}.deg button{min-height:74px}}
+.prog{margin-top:24px;text-align:center;font-weight:700}
+.track{height:8px;border-radius:4px;background:var(--tint);margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--straw);transition:width .25s}
+.foot{display:flex;justify-content:space-between;margin-top:10px;min-height:44px}
+.note{margin-top:20px;padding:16px;background:var(--tint);border-radius:10px}
+
+.mx{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;margin:10px 0 0 -3px}
+.mx th{font-size:13px;font-weight:700;padding:2px 0;text-align:center}.mx tr>th:first-child{width:21%;text-align:left}
+.mx td{padding:0;text-align:center}
+.mx button,.mx i{display:grid;place-items:center;width:100%;height:46px;border-radius:6px;font-style:normal;font-size:16px}
+.mx button{border:2px solid var(--line);background:var(--bg);font-weight:700;padding:0}
+.mx .alt{font-weight:400;color:var(--soft);border-color:transparent;background:var(--tint)}
+.mx i{color:var(--soft)}
+.mx .bad{background:light-dark(#ffe08a,#6b5410);border-color:var(--straw);color:var(--ink)}
+.mx .sel{outline:3px solid var(--act);outline-offset:-1px}
+.mcr{margin-top:10px;padding:9px 12px;border-radius:8px;font-weight:700;background:light-dark(#fff1cf,#40330f)}.mcr.iyi{background:var(--tint)}
+#med{margin-top:14px;padding-top:4px}
+#med .pair{margin-top:0}#med .pair button{min-height:72px;padding:8px 6px}#med .pair b{font-size:15px}
+#med .how{margin:14px 0 8px}
+.warn{background:light-dark(#fff1cf,#40330f);border:2px solid var(--straw)}
+.good{border:2px solid var(--act)}
+.stack2{display:grid;gap:12px;margin-top:24px}
+.list{list-style:none;margin:10px 0 0;padding:0}.list button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:44px}
+.list span{display:block;color:var(--soft);font-size:14px}
+summary{min-height:44px;padding:10px 0;color:var(--act);font-weight:500;cursor:pointer}
+</style>
+<nav aria-label="Ürün grupları"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="stage"></main>
+<p class="wrap again"><button class="txt" data-onam>Onam metnini tekrar oku</button></p>
+</div>
+
+<!-- 3. Gönderim -->
+<section id="v-son" class="wrap" hidden>
+<style>
+#v-son{padding-top:30px;padding-bottom:40px}#v-son h1{font-size:clamp(26px,6vw,36px)}
+form{display:grid;gap:16px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:500}label small{font-weight:400;font-size:14px;color:var(--soft)}
+input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+[aria-invalid=true]{border-color:var(--err)}#err{color:var(--err);font-weight:500}
+.cb{position:relative}#kh{font-size:14px;margin-top:6px}
+#ulist{position:absolute;z-index:3;left:0;right:0;top:80px;background:var(--bg);box-shadow:0 10px 24px rgb(0 0 0/.22);list-style:none;margin:6px 0 0;padding:0;max-height:270px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:8px}
+#ulist li{padding:11px 12px;min-height:46px;cursor:pointer}#ulist li+li{border-top:1px solid var(--line)}
+#ulist li[aria-selected=true]{background:var(--act);color:var(--onact)}@media(hover:hover){#ulist li:not([aria-selected=true]):hover{background:var(--tint)}}
+</style>
+<h1 tabindex="-1">Son adım: bilgileriniz</h1>
+<p class="lead soft" id="sum"></p>
+<form id="f" novalidate>
+<label class="full" for="ad"><span>Adınız ve soyadınız</span><input id="ad" autocomplete="name" required></label>
+<div class="full cb"><label for="kurum"><span>Kurumunuz</span><input id="kurum" role="combobox" aria-expanded="false" aria-controls="ulist" aria-autocomplete="list" autocomplete="off" aria-describedby="kh" placeholder="Üniversite adı ya da kısaltması" required></label>
+<ul id="ulist" role="listbox" aria-label="Üniversiteler" hidden></ul>
+<p class="soft" id="kh">Kurumunuz listede yoksa adını yazmanız yeterli.</p></div>
+<p id="err" class="full" role="alert" hidden></p>
+<button class="go full" id="send">Yanıtımı gönder</button>
+<button type="button" class="txt full" id="back">Cevaplara dön</button>
+<button type="button" class="txt full" data-onam>Onam metnini tekrar oku</button>
+</form>
+</section>
+
+<!-- 4. Teşekkür -->
+<section id="v-bitti" class="wrap" hidden style="padding-top:48px;padding-bottom:48px">
+<h1 tabindex="-1" id="tt" style="font-size:34px"></h1><p class="lead" id="tp"></p><button class="txt" id="again" hidden>Önizlemeyi baştan başlat</button>
+</section>
+
+<!-- Onam metnini tekrar oku -->
+<style>
+dialog{width:min(720px,100%);max-width:100%;height:min(88dvh,900px);margin:auto;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(10 25 16/.65)}
+dialog[open]{display:flex;flex-direction:column}
+dialog .in{overflow-y:auto;padding:0 20px;flex:1;overscroll-behavior:contain}
+dialog .low{padding:12px 20px 16px;border-top:1px solid var(--line)}
+</style>
+<dialog id="dlg" aria-label="Bilgilendirilmiş Gönüllü Onam Formu"><div class="in" id="dtext" tabindex="0"></div><div class="low"><button class="go" id="dclose">Kapat ve ankete dön</button></div></dialog>
+
+<script>
+{
+// Yanıtların gittiği Apps Script web uygulaması. Boş bırakılırsa sayfa önizleme olarak çalışır, veri göndermez.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzFVGxvbnNeT9vAOH1fzTwJKSptUMHI-aXYH-uSfTNy_8soacpTzAdF7pLokorfaqtzMg/exec';
+const CR_ESIK = 0.1, RI5 = 1.1086; // Formdaki "Ayarlar" sayfasıyla aynı
+const KEY = 'ahp-konya-1';
+const K = [
+ ['Arazi / topografya','Yükselti, eğim, bakı, topografik nem indeksi'],
+ ['Toprak özellikleri','pH, organik karbon, kil-kum-silt oranı, tuzluluk'],
+ ['Termal ve buharlaşma dinamikleri','Hava ve yüzey sıcaklığı, don oranı, bulutluluk, bağıl nem, buharlaşma-terleme'],
+ ['Yüzey ve zemin stresi','Güneş radyasyonu, rüzgâr hızı, kök bölgesi toprak nemi'],
+ ['Hidrolojik girdi','Yağış, kar oranı, çiy noktası']];
+const ell=(x,y,r,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="${f}"/>`;
+const G = [
+ {id:'T',ad:'Tahıllar',u:'Buğday, arpa ve yulaf',bg:'#f2c230',art:'<path d="M46 96V30" stroke="#17231c" stroke-width="3"/>'+ell(46,18,0,5,10,'#17231c')+[30,42,54,66].map(y=>ell(37,y,-35,5,10,'#17231c')+ell(55,y,35,5,10,'#17231c')).join('')},
+ {id:'B',ad:'Baklagiller',u:'Nohut, mercimek ve fiğ',bg:'#8a63bd',art:'<path d="M14 66C22 28 58 14 80 26 78 58 44 84 14 66z" fill="#17231c"/>'+[[31,60],[47,50],[62,38]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#e9dcf7"/>`).join('')},
+ {id:'Y',ad:'Yağlı tohumlar',u:'Ayçiçeği',bg:'#6fb35a',art:[...Array(12)].map((_,i)=>`<ellipse cx="46" cy="20" rx="7" ry="15" transform="rotate(${i*30} 46 48)" fill="#f2c230"/>`).join('')+'<circle cx="46" cy="48" r="17" fill="#17231c"/>'}];
+const P=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)P.push([i,j]);
+const DEG={3:'biraz',5:'kuvvetle',7:'çok kuvvetle',9:'kesinlikle'};
+const $=i=>document.getElementById(i);
+const fresh=()=>({v:'onam',g:0,q:0,onam:null,a:[Array(10).fill(0),Array(10).fill(0),Array(10).fill(0)],bakildi:[[],[],[]],f:{},id:Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
+let S=fresh(),busy=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const count=g=>S.a[g].filter(Boolean).length, full=g=>count(g)===10;
+// Cevap: 1 = eşit, +n = soldaki n kat önemli, -n = sağdaki n kat önemli
+const ratio=v=>v>0?v:1/-v;
+function ahp(ans){ // Excel'deki kuvvet yöntemiyle aynı: 60 adım, eşit başlangıç
+ const M=[...Array(5)].map(()=>Array(5).fill(1));
+ P.forEach(([i,j],k)=>{M[i][j]=ratio(ans[k]);M[j][i]=1/M[i][j]});
+ let w=Array(5).fill(.2);
+ for(let n=0;n<60;n++){const r=M.map(row=>row.reduce((s,x,j)=>s+x*w[j],0)),t=r.reduce((a,b)=>a+b);w=r.map(x=>x/t)}
+ const l=w.reduce((s,x,j)=>s+x*M.reduce((c,row)=>c+row[j],0),0);
+ // En uyumsuz cevaptan en uyumluya sıralı soru numaraları
+ const hata=P.map(([i,j])=>Math.abs(Math.log(M[i][j]*w[j]/w[i]))),sira=hata.map((_,k)=>k).sort((a,b)=>hata[b]-hata[a]);
+ return{w,cr:(l-5)/4/RI5,sira};
+}
+const say=(k,v)=>{const[i,j]=P[k];return v===1?'Eşit önemli':`${K[v>0?i:j][0]} daha önemli (${Math.abs(v)})`};
+
+function show(v){
+ S.v=v;save();mAcik=false;mSoru=-1;
+ const anket=v==='sec'||v==='soru'||v==='tamam';
+ $('v-onam').hidden=v!=='onam';$('v-anket').hidden=!anket;$('v-son').hidden=v!=='son';$('v-bitti').hidden=v!=='bitti';
+ if(anket){tabs();({sec:pick,soru:ask,tamam:done})[v]()}
+ if(v==='son')$('sum').textContent='Gönderilecek gruplar: '+G.filter((_,g)=>full(g)).map(x=>x.ad).join(', ')+'.';
+ scrollTo(0,0);
+ const h=document.querySelector(anket?'#stage h1':'#v-'+v+' h1');if(h)h.focus({preventScroll:true});
+}
+const open=g=>{S.g=g;if(full(g))return show('tamam');S.q=S.a[g].indexOf(0);show('soru')};
+const tutarli=g=>ahp(S.a[g]).cr<CR_ESIK;
+const stat=g=>full(g)?tutarli(g)?'Tamamlandı':'Gözden geçirin':count(g)?count(g)+'/10':'İsteğe bağlı';
+function tabs(){
+ $('tabs').innerHTML=G.map((x,g)=>`<button data-g="${g}" aria-current="${S.v!=='sec'&&S.g===g}">${x.ad}<span>${stat(g)}</span></button>`).join('');
+}
+function pick(){
+ $('stage').innerHTML=`<h1 tabindex="-1">Hangi ürün grubu için görüş verirsiniz?</h1><p class="lead soft">Yalnızca görüş bildirebileceğiniz grupları doldurmanız yeterli.</p><div class="pick">${G.map((x,g)=>`<button data-g="${g}"><svg viewBox="0 0 92 96" aria-hidden="true"><rect width="92" height="96" fill="${x.bg}"/>${x.art}</svg><span><b>${x.ad}</b>${x.u}${count(g)?`<br><em>${stat(g)}</em>`:''}</span></button>`).join('')}</div>`;
+}
+let side=0;
+function ask(){
+ const k=S.q,[i,j]=P[k],v=S.a[S.g][k],x=G[S.g];side=v===1?0:Math.sign(v);busy=false;
+ const box=(c,s)=>`<button data-s="${s}"><b>${K[c][0]}</b><span>${K[c][1]}</span></button>`;
+ $('stage').innerHTML=`<h1 tabindex="-1">Konya’da ${x.u.toLocaleLowerCase('tr')} yetiştirilecek bir arazide sizce hangisi daha önemli?</h1>
+ <div class="pair">${box(i,1)}<button class="eq" data-s="0"><b>Eşit önemli</b></button>${box(j,-1)}</div>
+ <div id="scale"><p class="how" id="how" aria-live="polite"></p><div class="deg">${[2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}${DEG[n]?`<span>${DEG[n]}</span>`:''}</button>`).join('')}</div></div>
+ <p class="prog">${k+1}/10</p><div class="track"><i style="width:${(k+1)*10}%"></i></div>
+ <div class="foot"><button class="txt" data-go="prev">Geri</button>${v?`<button class="txt" data-go="next">${full(S.g)?'Değiştirmeden dön':'Sonraki'}</button>`:''}</div>`;
+ mark();
+}
+function mark(){
+ const v=S.a[S.g][S.q],[i,j]=P[S.q];
+ document.querySelectorAll('.pair button').forEach(b=>{const s=+b.dataset.s,on=s?side===s:v===1&&!side;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('scale').classList.toggle('off',!side);
+ $('how').textContent=side?`${K[side>0?i:j][0]} ne kadar daha önemli?`:v===1?'İkisi eşit önemde.':'Önce bir taraf seçin, sonra derecesini belirtin.';
+ document.querySelectorAll('.deg button').forEach(b=>{const on=!!side&&v===side*b.dataset.n&&v!==1;b.disabled=!side;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+function yaz(k,v){
+ const b=S.bakildi[S.g];if(S.a[S.g][k]!==v)b.length=0;if(full(S.g)&&!b.includes(k))b.push(k);
+ S.a[S.g][k]=v;save();
+}
+function commit(v){
+ yaz(S.q,v);mark();tabs();busy=true;
+ setTimeout(()=>{busy=false;const a=S.a[S.g];if(full(S.g))return show('tamam');let n=a.indexOf(0,S.q);S.q=n<0?a.indexOf(0):n;show('soru')},320);
+}
+// Cevap matrisi: satır, sütundan kaç kat önemli. Hücreye dokununca altta düzenlenir.
+const KISA=['Arazi','Toprak','Termal','Yüzey','Hidro'];
+let mAcik=false,mSoru=-1,mYan=0;
+const kesir=v=>v>0?''+v:'1/'+-v;
+function matris(ok,kotu,oran){
+ const a=S.a[S.g],no=(i,j)=>P.findIndex(p=>p[0]===i&&p[1]===j);
+ const hucre=(i,j)=>{
+  if(i===j)return'<td><i>1</i></td>';
+  const ust=i<j,k=ust?no(i,j):no(j,i),v=ust||a[k]===1?a[k]:-a[k];
+  return`<td><button data-m="${k}" class="${ust?'':'alt'}${!ok&&k===kotu?' bad':''}${k===mSoru?' sel':''}" aria-label="${K[i][0]}, ${K[j][0]} karşısında: ${kesir(v)}. Düzenle">${kesir(v)}</button></td>`};
+ let ed='';
+ if(mSoru>=0){
+  const[i,j]=P[mSoru],v=a[mSoru],b=(ic,s,on)=>`<button data-ms="${s}" class="${on?'on':''}" aria-pressed="${on}"><b>${ic}</b></button>`;
+  ed=`<div id="med"><div class="pair">${b(K[i][0],1,mYan>0)}${b('Eşit önemli',0,!mYan&&v===1)}${b(K[j][0],-1,mYan<0)}</div>
+  <div class="${mYan?'':'off'}"><p class="how">${mYan?K[mYan>0?i:j][0]+' ne kadar daha önemli?':'İkisi eşit önemde.'}</p><div class="deg">${[2,3,4,5,6,7,8,9].map(n=>{const on=mYan&&v===mYan*n;return`<button data-mn="${n}" class="${on?'on':''}" aria-pressed="${!!on}" ${mYan?'':'disabled'}>${n}${DEG[n]?`<span>${DEG[n]}</span>`:''}</button>`}).join('')}</div></div></div>`;
+ }
+ return`<details id="mat" style="margin-top:20px"${mAcik?' open':''}><summary>Cevaplarımı matriste gör ve düzenle</summary>
+ <p class="soft" style="font-size:14px">Satırdaki kriter, sütundakinden kaç kat önemli? Değiştirmek için hücreye dokunun.${ok?'':' Sarı: en uyumsuz cevap.'}</p>
+ <table class="mx"><thead><tr><td></td>${KISA.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${KISA.map((x,i)=>`<tr><th scope="row">${x}</th>${KISA.map((_,j)=>hucre(i,j)).join('')}</tr>`).join('')}</tbody></table>
+ <p class="mcr ${ok?'iyi':''}" role="status">Tutarlılık oranı ${oran}${ok?': tutarlı':': 0,10’un altına inmeli'}</p>${ed}</details>`;
+}
+// Ekranı yeniden çizer; matris yerinden oynamaz, odak kaybolmaz
+function matrisYenile(odak){
+ const ust=$('mat').getBoundingClientRect().top;tabs();done();
+ scrollBy({top:$('mat').getBoundingClientRect().top-ust,behavior:'instant'});
+ const o=document.querySelector(odak);if(o)o.focus({preventScroll:true});
+}
+function done(){
+ const g=S.g,r=ahp(S.a[g]),rest=G.map((_,i)=>i).filter(i=>!full(i)),ok=r.cr<CR_ESIK,oran=(ok?Math.floor(r.cr*100)/100:r.cr).toFixed(2).replace('.',',');
+ // Daha önce bakılıp değiştirilmeyen soru yeniden önerilmez; hepsine bakıldıysa baştan başlanır
+ const k=r.sira.find(x=>!S.bakildi[g].includes(x))??r.sira[0],[i,j]=P[k];
+ $('stage').innerHTML=`<h1 tabindex="-1">${ok?G[g].ad+' tamamlandı':'Cevaplarınız birbiriyle çelişiyor'}</h1>
+ ${ok?`<div class="note good"><b>Cevaplarınız tutarlı</b><p>Tutarlılık oranı ${oran}. Bu oranın 0,10’un altında olması beklenir.</p></div>
+ <div class="stack2"><button class="go" data-go="son">Anketi tamamla</button></div>`
+ :`<div class="note warn"><p>${G[g].ad} için tutarlılık oranı <b>${oran==='0,10'?'0,10’un biraz üstünde':oran}</b>. Bu oranın 0,10’un altında olması beklenir.</p><p style="margin-top:10px">Diğer cevaplarınızla en az uyuşan karşılaştırma:<br><b>${K[i][0]} ve ${K[j][0]}</b><br>Cevabınız: ${say(k,S.a[g][k])}</p></div>
+ <div class="stack2"><button class="go" data-edit="${k}">Bu cevabı gözden geçir</button><button class="txt" data-go="son">Yine de bu haliyle devam et</button></div>`}
+ ${matris(ok,k,oran)}
+ ${rest.length?`<p class="lead" style="margin-top:28px"><b>Başka bir grup için de görüş verebilirsiniz</b></p><div class="pick" style="margin-top:12px">${rest.map(n=>`<button data-g="${n}"><svg viewBox="0 0 92 96" aria-hidden="true"><rect width="92" height="96" fill="${G[n].bg}"/>${G[n].art}</svg><span><b>${G[n].ad}</b>${G[n].u}${count(n)?`<br><em>${stat(n)}, yarım kalan grup gönderilmez</em>`:''}</span></button>`).join('')}</div>`:''}
+ <details style="margin-top:20px"><summary>Cevaplarımı gözden geçir</summary><ol class="list">${P.map(([a,b],k)=>`<li><button data-edit="${k}">${K[a][0]} ve ${K[b][0]}<span>${say(k,S.a[g][k])}</span></button></li>`).join('')}</ol></details>`;
+}
+$('v-anket').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+ if(d.g)return open(+d.g);
+ if(d.m){mAcik=true;mSoru=+d.m;const v=S.a[S.g][mSoru];mYan=v===1?0:Math.sign(v);matrisYenile(`.mx [data-m="${d.m}"]${b.classList.contains('alt')?'.alt':':not(.alt)'}`);return $('med').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(d.ms){mYan=+d.ms;if(!mYan)yaz(mSoru,1);return matrisYenile(`[data-ms="${d.ms}"]`)}
+ if(d.mn){yaz(mSoru,mYan*d.mn);return matrisYenile(`[data-mn="${d.mn}"]`)}
+ if(d.s){side=+d.s;return side?mark():commit(1)}
+ if(d.n)return commit(side*d.n);
+ if(d.edit){S.q=+d.edit;return show('soru')}
+ if(d.go==='son')return show('son');
+ if(d.go==='prev'){if(!S.q)return show('sec');S.q--;return show('soru')}
+ if(d.go==='next'){if(full(S.g)){const b=S.bakildi[S.g];if(!b.includes(S.q))b.push(S.q);return show('tamam')}if(S.q===9)return open(S.g);S.q++;show('soru')}
+});
+
+// Onam: metnin sonu görününce düğme onaya dönüşür
+let read=false;
+const unlock=()=>{read=true;$('ok').classList.remove('wait');$('ok').textContent='Okudum, katılmayı kabul ediyorum';$('okp').textContent='Katılmak istemiyorsanız sayfayı kapatabilirsiniz.'};
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){unlock();io.disconnect()}},{rootMargin:'0px 0px -90px 0px'});io.observe($('end'))}else unlock();
+$('ok').onclick=()=>{if(!read)return scrollBy({top:innerHeight*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});S.onam=new Date().toISOString();show('sec')};
+
+// Gönderim
+const F=['ad','kurum'];
+F.forEach(i=>$(i).addEventListener('input',()=>{S.f[i]=$(i).value;$(i).removeAttribute('aria-invalid');save()}));
+$('back').onclick=()=>show('tamam');
+const slug=s=>s.trim().replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function payload(){
+ const d=new Date(),zaman=d.toLocaleString('sv-SE',{timeZone:'Europe/Istanbul'}).replace(' ','_').replace(/:/g,'-'); // 2026-12-24_14-35-07, Türkiye saati
+ const gs=G.map((x,g)=>({x,g})).filter(o=>full(o.g));
+ return{id:S.id,onam:S.onam,gonderim:d.toISOString(),uzman:Object.fromEntries(F.map(i=>[i,(S.f[i]||'').trim()])),
+  dosya:`AHP_${slug(S.f.ad)}_${gs.map(o=>slug(o.x.ad)).join('_')}_${zaman}.xlsx`,
+  gruplar:gs.map(({x,g})=>{const r=ahp(S.a[g]);return{grup:x.ad,cevaplar:S.a[g],agirliklar:r.w,cr:r.cr}})};
+}
+const fail=m=>{$('err').textContent=m;$('err').hidden=!m};
+$('f').onsubmit=async e=>{
+ e.preventDefault();fail('');
+ F.forEach(i=>S.f[i]=$(i).value);
+ const bad=F.filter(i=>!$(i).checkValidity()||($(i).required&&!$(i).value.trim()));
+ F.forEach(i=>$(i).toggleAttribute('aria-invalid',false));
+ if(bad.length){bad.forEach(i=>$(i).setAttribute('aria-invalid','true'));fail(bad.length>1?'Adınızı ve kurumunuzu yazın.':bad[0]==='ad'?'Adınızı ve soyadınızı yazın.':'Kurumunuzu seçin ya da yazın.');return $(bad[0]).focus()}
+ const p=payload();
+ if(ENDPOINT){
+  $('send').disabled=true;$('send').textContent='Gönderiliyor…';
+  try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(p)});const j=await r.json();if(!j.ok)throw 0}
+  catch(_){fail('Yanıt gönderilemedi. Cevaplarınız bu cihazda duruyor; bağlantınızı kontrol edip yeniden deneyin.');return}
+  finally{$('send').disabled=false;$('send').textContent='Yanıtımı gönder'}
+  $('tt').textContent='Yanıtınız ulaştı';$('tp').textContent='Zaman ayırdığınız için teşekkür ederiz. Sayfayı kapatabilirsiniz.';
+ }else{
+  $('tt').textContent='Önizleme tamamlandı';$('tp').textContent=`Hiçbir veri gönderilmedi. Bağlantı kurulunca bu yanıt şu adla gelecek: ${p.dosya}`;$('again').hidden=false;$('tp').style.overflowWrap='anywhere';
+ }
+ try{localStorage.removeItem(KEY)}catch(_){}
+ S=fresh();$('f').reset();show('bitti');try{localStorage.removeItem(KEY)}catch(_){}
+};
+$('again').onclick=()=>show('onam');
+
+// Üniversiteler: 129 devlet, 74 vakıf, 4 vakıf MYO (Aralık 2026). Listede olmayan elle yazılabilir. * işaretliler adın tamamıdır.
+const U=`Abdullah Gül|Adana Alparslan Türkeş Bilim ve Teknoloji|Adıyaman|Afyon Kocatepe|Afyonkarahisar Sağlık Bilimleri|Ağrı İbrahim Çeçen|Akdeniz|Aksaray|Alanya Alaaddin Keykubat|Amasya|Anadolu|Ankara Hacı Bayram Veli|Ankara Müzik ve Güzel Sanatlar|Ankara Sosyal Bilimler|Ankara|Ankara Yıldırım Beyazıt|Ardahan|Artvin Çoruh|Atatürk|Aydın Adnan Menderes|Balıkesir|Bandırma Onyedi Eylül|Bartın|Batman|Bayburt|Bilecik Şeyh Edebali|Bingöl|Bitlis Eren|Boğaziçi|Bolu Abant İzzet Baysal|Burdur Mehmet Akif Ersoy|Bursa Teknik|Bursa Uludağ|Çanakkale Onsekiz Mart|Çankırı Karatekin|Çukurova|Dicle|Dokuz Eylül|Düzce|Ege|Erciyes|Erzincan Binali Yıldırım|Erzurum Teknik|Eskişehir Osmangazi|Eskişehir Teknik|Fırat|Galatasaray|Gazi|Gaziantep İslam Bilim ve Teknoloji|Gaziantep|Gebze Teknik|Giresun|Gümüşhane|Hacettepe|Hakkari|Harran|Hatay Mustafa Kemal|Hitit|Iğdır|Isparta Uygulamalı Bilimler|İnönü|İskenderun Teknik|İstanbul Medeniyet|İstanbul Teknik|İstanbul|İstanbul Üniversitesi-Cerrahpaşa*|İstiklal Bilim ve Teknoloji|İzmir Bakırçay|İzmir Demokrasi|İzmir Kâtip Çelebi|İzmir Yüksek Teknoloji Enstitüsü*|Kafkas|Kahramanmaraş Sütçü İmam|Karabük|Karadeniz Teknik|Karamanoğlu Mehmetbey|Kastamonu|Kayseri|Kırıkkale|Kırklareli|Kırşehir Ahi Evran|Kilis 7 Aralık|Kocaeli|Konya Teknik|Kütahya Dumlupınar|Kütahya Sağlık Bilimleri|Malatya Turgut Özal|Manisa Celal Bayar|Mardin Artuklu|Marmara|Mersin|Mimar Sinan Güzel Sanatlar|Muğla Sıtkı Koçman|Munzur|Muş Alparslan|Necmettin Erbakan|Nevşehir Hacı Bektaş Veli|Niğde Ömer Halisdemir|Ondokuz Mayıs|Ordu|Orta Doğu Teknik|Osmaniye Korkut Ata|Pamukkale|Recep Tayyip Erdoğan|Sağlık Bilimleri|Sakarya Uygulamalı Bilimler|Sakarya|Samsun|Selçuk|Siirt|Sinop|Sivas Bilim ve Teknoloji|Sivas Cumhuriyet|Süleyman Demirel|Şırnak|Tarsus|Tekirdağ Namık Kemal|Tokat Gaziosmanpaşa|Trabzon|Trakya|Türk-Alman|Türk-Japon Bilim ve Teknoloji|Türkiye Uluslararası İslam, Bilim ve Teknoloji|Uşak|Van Yüzüncü Yıl|Yalova|Yıldız Teknik|Yozgat Bozok|Zonguldak Bülent Ecevit|Acıbadem Mehmet Ali Aydınlar|Alanya|Altınbaş|Ankara Bilim|Ankara Medipol|Antalya Belek|Antalya Bilim|Atılım|Avrasya|Bahçeşehir|Başkent|Beykoz|Bezm-i Âlem Vakıf|Biruni|Çağ|Çankaya|Demiroğlu Bilim|Doğuş|Fatih Sultan Mehmet Vakıf|Fenerbahçe|Haliç|Hasan Kalyoncu|Işık|İbn Haldun|İhsan Doğramacı Bilkent|İstanbul Arel|İstanbul Atlas|İstanbul Aydın|İstanbul Beykent|İstanbul Bilgi|İstanbul Esenyurt|İstanbul Galata|İstanbul Gedik|İstanbul Gelişim|İstanbul Kent|İstanbul Kültür|İstanbul Medipol|İstanbul Nişantaşı|İstanbul Okan|İstanbul Rumeli|İstanbul Sabahattin Zaim|İstanbul Sağlık ve Teknoloji|İstanbul Ticaret|İstanbul Topkapı|İstanbul Yeni Yüzyıl|İstanbul 29 Mayıs|İstinye|İzmir Ekonomi|İzmir Tınaztepe|Kadir Has|Kapadokya|Kocaeli Sağlık ve Teknoloji|Koç|Konya Gıda ve Tarım|KTO Karatay|Lokman Hekim|Maltepe|MEF|Mudanya|Nuh Naci Yazgan|OSTİM Teknik|Özyeğin|Piri Reis|Sabancı|Sanko|TED|TOBB Ekonomi ve Teknoloji|Toros|Türk Hava Kurumu|Ufuk|Üsküdar|Yaşar|Yeditepe|Yüksek İhtisas|Ataşehir Adıgüzel Meslek Yüksekokulu*|İstanbul Sağlık ve Sosyal Bilimler Meslek Yüksekokulu*|İstanbul Şişli Meslek Yüksekokulu*|İzmir Konak Meslek Yüksekokulu*`.split('|').map(x=>x.endsWith('*')?x.slice(0,-1):x+' Üniversitesi').sort((a,b)=>a.localeCompare(b,'tr'));
+const norm=t=>t.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const EK={'Orta Doğu Teknik Üniversitesi':'metu','İstiklal Bilim ve Teknoloji Üniversitesi':'kahramanmaras','İzmir Yüksek Teknoloji Enstitüsü':'iyte','Ondokuz Mayıs Üniversitesi':'19 samsun omu','Isparta Uygulamalı Bilimler Üniversitesi':'isubu','Süleyman Demirel Üniversitesi':'isparta','Selçuk Üniversitesi':'konya','Necmettin Erbakan Üniversitesi':'konya','KTO Karatay Üniversitesi':'konya','Atatürk Üniversitesi':'erzurum','Ege Üniversitesi':'izmir','Dokuz Eylül Üniversitesi':'izmir','Çukurova Üniversitesi':'adana','Harran Üniversitesi':'sanliurfa','Dicle Üniversitesi':'diyarbakir','Erciyes Üniversitesi':'kayseri','Akdeniz Üniversitesi':'antalya','Karadeniz Teknik Üniversitesi':'trabzon ktu','İstanbul Teknik Üniversitesi':'itu','Karamanoğlu Mehmetbey Üniversitesi':'karaman kmu','Trakya Üniversitesi':'edirne'};
+const UI=U.map(ad=>{const n=norm(ad),w=n.split(' ');return{ad,n,kisa:w.map(x=>x[0]).join(''),kisa2:w.filter(x=>x!=='ve').map(x=>x[0]).join(''),ek:EK[ad]||''}});
+function bul(q){
+ q=norm(q);if(!q)return UI;const t=q.split(' ');
+ const puan=u=>u.ek.split(' ').includes(q)&&/^(ktu|itu)$/.test(q)?-1:u.n===q||u.kisa===q||u.kisa2===q||u.ek.split(' ').includes(q)&&q.length<6?0:u.n.startsWith(q)?1:t.every(x=>(' '+u.n+' '+u.ek).includes(' '+x))?2:t.every(x=>u.n.includes(x))?3:9;
+ return UI.map(u=>[puan(u),u]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+const ki=$('kurum'),ul=$('ulist');let sel=-1,opts=[];
+const kapat=()=>{ul.hidden=true;sel=-1;ki.setAttribute('aria-expanded','false');ki.removeAttribute('aria-activedescendant')};
+const listele=q=>{opts=bul(q);if(!opts.length)return kapat();ul.innerHTML=opts.map((u,i)=>`<li role="option" id="u${i}" aria-selected="false">${u.ad}</li>`).join('');ul.hidden=false;ul.scrollTop=0;sel=-1;ki.setAttribute('aria-expanded','true');ki.removeAttribute('aria-activedescendant')};
+const sec=u=>{ki.value=S.f.kurum=u.ad;ki.removeAttribute('aria-invalid');save();kapat()};
+ki.addEventListener('focus',()=>listele(U.includes(ki.value)?'':ki.value));
+ki.addEventListener('click',()=>{if(ul.hidden)listele(U.includes(ki.value)?'':ki.value)});
+ki.addEventListener('input',()=>listele(ki.value));
+ki.addEventListener('blur',()=>{const q=norm(ki.value),m=!q?[]:/^(ktu|itu)$/.test(q)?bul(q).slice(0,1):UI.filter(u=>u.n===q||u.kisa===q||u.kisa2===q);if(m.length===1&&m[0].ad!==ki.value)sec(m[0]);kapat()});
+ki.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!ul.hidden){e.preventDefault();return kapat()}
+ if(e.key==='Enter'&&!ul.hidden){e.preventDefault();return sel>=0?sec(opts[sel]):kapat()}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ e.preventDefault();if(ul.hidden)listele(ki.value);if(!opts.length)return;
+ if(sel>=0)ul.children[sel].setAttribute('aria-selected','false');
+ sel=e.key==='ArrowDown'?(sel+1)%opts.length:(sel<1?opts.length:sel)-1;
+ const li=ul.children[sel];li.setAttribute('aria-selected','true');li.scrollIntoView({block:'nearest'});ki.setAttribute('aria-activedescendant',li.id);
+});
+ul.addEventListener('mousedown',e=>e.preventDefault());
+ul.addEventListener('click',e=>{const li=e.target.closest('li');if(li)sec(opts[[...ul.children].indexOf(li)])});
+
+// Onam metnini tekrar oku: ilk ekrandaki metnin aynısı açılır
+const dlg=$('dlg');
+const c=document.querySelector('.consent').cloneNode(true);c.querySelector('#end').remove();$('dtext').append(c);
+document.addEventListener('click',e=>{if(e.target.closest('[data-onam]')){dlg.showModal();$('dtext').scrollTop=0}});
+$('dclose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+function start(d){
+ let s=d&&d.a?d:null;
+ if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(s&&s.a&&s.onam&&s.v!=='bitti'){S=Object.assign(fresh(),s);if(!Array.isArray(S.bakildi))S.bakildi=[[],[],[]];F.forEach(i=>$(i).value=S.f[i]||'');show(S.v)}
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(start);else start();
+}
+</script>
+</body>
+</html>
