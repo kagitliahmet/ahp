@@ -154,7 +154,6 @@ form{display:grid;gap:16px;margin-top:22px}
 label{display:grid;gap:6px;font-weight:500}label small{font-weight:400;font-size:14px;color:var(--soft)}
 input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
 [aria-invalid=true]{border-color:var(--err)}#err{color:var(--err);font-weight:500}
-#wait{font-weight:500;text-align:center}#wait i{display:block;height:6px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--tint) 30%,var(--act) 50%,var(--tint) 70%) 0/200% 100%;animation:git 1.4s linear infinite}@keyframes git{from{background-position:200% 0}to{background-position:0 0}}
 .cb{position:relative}#kh{font-size:14px;margin-top:6px}
 #ulist{position:absolute;z-index:3;left:0;right:0;top:80px;background:var(--bg);box-shadow:0 10px 24px rgb(0 0 0/.22);list-style:none;margin:6px 0 0;padding:0;max-height:270px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:8px}
 #ulist li{padding:11px 12px;min-height:46px;cursor:pointer}#ulist li+li{border-top:1px solid var(--line)}
@@ -169,7 +168,6 @@ input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(-
 <p class="soft" id="kh">Kurumunuz listede yoksa adını yazmanız yeterli.</p></div>
 <p id="err" class="full" role="alert" hidden></p>
 <button class="go full" id="send">Yanıtımı gönder</button>
-<p id="wait" class="full" role="status" hidden>Birkaç saniye sürer, lütfen sayfayı kapatmayın.<i></i></p>
 <button type="button" class="txt full" id="back">Cevaplara dön</button>
 <button type="button" class="txt full" data-onam>Onam metnini tekrar oku</button>
 </form>
@@ -185,9 +183,14 @@ input,select{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(-
 dialog{width:min(720px,100%);max-width:100%;height:min(88dvh,900px);margin:auto;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(10 25 16/.65)}
 dialog[open]{display:flex;flex-direction:column}
+#wait{width:min(340px,calc(100% - 32px));height:fit-content;padding:30px 24px;text-align:center}
+#wait[open]{display:block}#wait h2{font-size:21px;margin:20px 0 8px}#wait:focus{outline:0}
+#wait i{display:block;width:56px;height:56px;margin:auto;border-radius:50%;border:6px solid var(--tint);border-top-color:var(--act);animation:don .9s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
 dialog .in{overflow-y:auto;padding:0 20px;flex:1;overscroll-behavior:contain}
 dialog .low{padding:12px 20px 16px;border-top:1px solid var(--line)}
 </style>
+<dialog id="wait" tabindex="-1" aria-labelledby="wt" aria-describedby="wp"><i aria-hidden="true"></i><h2 id="wt">Cevaplarınız gönderiliyor</h2><p id="wp">Lütfen bekleyin, sayfayı kapatmayın. Birkaç saniye sürebilir.</p></dialog>
 <dialog id="dlg" aria-label="Bilgilendirilmiş Gönüllü Onam Formu"><div class="in" id="dtext" tabindex="0"></div><div class="low"><button class="go" id="dclose">Kapat ve ankete dön</button></div></dialog>
 
 <script>
@@ -346,6 +349,9 @@ function payload(){
   dosya:`AHP_${slug(S.f.ad)}_${gs.map(o=>slug(o.x.ad)).join('_')}_${zaman}.xlsx`,
   gruplar:gs.map(({x,g})=>{const r=ahp(S.a[g]);return{grup:x.ad,cevaplar:S.a[g],agirliklar:r.w,cr:r.cr}})};
 }
+const bekle=$('wait');
+for(const t of['cancel','keydown'])bekle.addEventListener(t,e=>{if(t==='cancel'||e.key==='Escape')e.preventDefault()}); // Esc ile kapanmasın
+addEventListener('beforeunload',e=>{if(bekle.open)e.preventDefault()}); // gönderirken kapatmak isterse tarayıcı uyarır
 const fail=m=>{$('err').textContent=m;$('err').hidden=!m};
 $('f').onsubmit=async e=>{
  e.preventDefault();fail('');
@@ -355,10 +361,10 @@ $('f').onsubmit=async e=>{
  if(bad.length){bad.forEach(i=>$(i).setAttribute('aria-invalid','true'));fail(bad.length>1?'Adınızı ve kurumunuzu yazın.':bad[0]==='ad'?'Adınızı ve soyadınızı yazın.':'Kurumunuzu seçin ya da yazın.');return $(bad[0]).focus()}
  const p=payload();
  if(ENDPOINT){
-  $('send').disabled=true;$('send').textContent='Gönderiliyor…';$('wait').hidden=false;
+  $('send').disabled=true;$('send').textContent='Gönderiliyor…';bekle.showModal();
   try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(p)});const j=await r.json();if(!j.ok)throw 0}
   catch(_){fail('Yanıt gönderilemedi. Cevaplarınız bu cihazda duruyor; bağlantınızı kontrol edip yeniden deneyin.');return}
-  finally{$('send').disabled=false;$('send').textContent='Yanıtımı gönder';$('wait').hidden=true}
+  finally{$('send').disabled=false;$('send').textContent='Yanıtımı gönder';bekle.close()}
   $('tt').textContent='Yanıtınız ulaştı';$('tp').textContent='Zaman ayırdığınız için teşekkür ederiz. Sayfayı kapatabilirsiniz.';
  }else{
   $('tt').textContent='Önizleme tamamlandı';$('tp').textContent=`Hiçbir veri gönderilmedi. Bağlantı kurulunca bu yanıt şu adla gelecek: ${p.dosya}`;$('again').hidden=false;$('tp').style.overflowWrap='anywhere';
